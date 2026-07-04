@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unité 2 - Les Régions Françaises | Civilisation Progressive</title>
+    <style>
+        :root {
+            --bg: #fdfaf3;
+            --bg-card: #fffef9;
+            --text: #2c2416;
+            --text-light: #5c5340;
+            --accent: #2e5a88;
+            --accent-light: #e8f0f8;
+            --border: #d9ceb8;
+            --success: #4a7c59;
+            --warning: #c2843a;
+            --danger: #b8453a;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.25s ease;
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-fr: 'Georgia', 'Times New Roman', serif;
+            --max-w: 820px;
+            --header-h: 56px;
+            --bottom-nav-h: 60px;
+        }
+        .dark {
+            --bg: #1a1814;
+            --bg-card: #24211a;
+            --text: #e8e0d0;
+            --text-light: #b8ad95;
+            --accent: #6ba3d6;
+            --accent-light: #1e2d3d;
+            --border: #3d3528;
+            --shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background var(--transition), color var(--transition);
+            padding-bottom: calc(var(--bottom-nav-h) + 20px);
+            padding-top: var(--header-h);
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        /* HEADER */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            height: var(--header-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            box-shadow: var(--shadow);
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+        .header .title {
+            font-weight: 700;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--accent);
+            letter-spacing: -0.3px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            color: var(--text);
+            position: relative;
+        }
+        .btn-icon:hover,
+        .btn-icon:active {
+            background: var(--accent-light);
+            border-color: var(--accent);
+        }
+        .btn-icon.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .pomodoro-indicator {
+            font-size: 0.7rem;
+            font-weight: 700;
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            background: var(--warning);
+            color: #fff;
+            border-radius: 10px;
+            padding: 1px 6px;
+            display: none;
+        }
+        .pomodoro-indicator.running {
+            display: block;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        /* MAIN CONTAINER */
+        .main-container {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 16px 14px;
+        }
+        /* PROGRESS BAR */
+        .progress-wrap {
+            margin-bottom: 16px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        .progress-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+        }
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        /* REGION SELECTOR */
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .region-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 10px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all var(--transition);
+            user-select: none;
+            color: var(--text);
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .region-card:hover,
+        .region-card:active {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .region-card.selected {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(46, 90, 136, 0.3);
+        }
+        .region-card .check-mark {
+            display: inline-block;
+            margin-left: 4px;
+            font-size: 0.7rem;
+        }
+        /* CONTENT PANEL */
+        .content-panel {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .tab-nav {
+            display: flex;
+            border-bottom: 2px solid var(--border);
+            overflow-x: auto;
+            gap: 0;
+            flex-shrink: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tab-btn {
+            flex: 1 0 auto;
+            padding: 12px 14px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            transition: all var(--transition);
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            letter-spacing: -0.2px;
+        }
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+        .tab-btn:hover {
+            color: var(--accent);
+        }
+        .tab-content {
+            display: none;
+            padding: 18px 16px;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* CARDS & SECTIONS */
+        .info-section h3 {
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .info-section p {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        .info-section .fr-text {
+            font-family: var(--font-fr);
+            font-style: italic;
+            color: var(--text);
+            background: var(--accent-light);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            display: inline-block;
+            margin: 4px 0;
+            font-size: 0.9rem;
+        }
+        .highlight-box {
+            background: #fffdf5;
+            border: 1px solid #e8d88e;
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 0.85rem;
+        }
+        .dark .highlight-box {
+            background: #2a2618;
+            border-color: #5c4e28;
+        }
+        .diplo-box {
+            background: #f7f9fc;
+            border: 2px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 14px;
+            margin: 12px 0;
+        }
+        .dark .diplo-box {
+            background: #1c2129;
+        }
+        .diplo-box h4 {
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+        /* FLASHCARDS */
+        .flashcard-container {
+            perspective: 800px;
+            width: 100%;
+            max-width: 340px;
+            height: 200px;
+            margin: 16px auto;
+            cursor: pointer;
+        }
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            border: 2px solid var(--border);
+        }
+        .flashcard-front {
+            background: var(--bg-card);
+            color: var(--accent);
+            font-family: var(--font-fr);
+        }
+        .flashcard-back {
+            background: var(--accent);
+            color: #fff;
+            transform: rotateY(180deg);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .flashcard-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .fc-btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all var(--transition);
+        }
+        .fc-btn.easy {
+            border-color: var(--success);
+            color: var(--success);
+        }
+        .fc-btn.hard {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        .fc-btn:hover {
+            transform: scale(1.04);
+        }
+        .fc-counter {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        /* QUIZ */
+        .quiz-item {
+            margin: 14px 0;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+        .quiz-item p {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .quiz-opt {
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all var(--transition);
+            user-select: none;
+        }
+        .quiz-opt:hover {
+            border-color: var(--accent);
+        }
+        .quiz-opt.correct {
+            background: #d4edda;
+            border-color: var(--success);
+            color: #2d5a3d;
+        }
+        .quiz-opt.wrong {
+            background: #fce4e4;
+            border-color: var(--danger);
+            color: #7a2d2d;
+        }
+        .dark .quiz-opt.correct {
+            background: #1e3a2a;
+            color: #8fdfa8;
+        }
+        .dark .quiz-opt.wrong {
+            background: #3a1e1e;
+            color: #e89898;
+        }
+        .feedback-msg {
+            font-size: 0.8rem;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+        /* FOCUS MODE OVERLAY */
+        .focus-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 200;
+            pointer-events: none;
+        }
+        .focus-overlay.active {
+            display: block;
+        }
+        .content-panel.focused {
+            position: relative;
+            z-index: 201;
+            pointer-events: auto;
+            box-shadow: 0 0 0 8px rgba(46, 90, 136, 0.3);
+        }
+        /* BOTTOM NAV (mobile) */
+        .bottom-nav {
+            display: flex;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: var(--bg-card);
+            border-top: 2px solid var(--border);
+            height: var(--bottom-nav-h);
+            box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+        }
+        .bottom-nav button {
+            flex: 1;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            transition: all var(--transition);
+        }
+        .bottom-nav button .nav-icon {
+            font-size: 1.3rem;
+        }
+        .bottom-nav button.active {
+            color: var(--accent);
+        }
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            z-index: 300;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-weight: 600;
+            text-align: center;
+            max-width: 90vw;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+        .dark .toast {
+            background: #e8e0d0;
+            color: #1a1814;
+        }
+        /* RESPONSIVE */
+        @media (min-width: 768px) {
+            .region-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 10px;
+            }
+            .flashcard-container {
+                max-width: 400px;
+                height: 230px;
+            }
+            .bottom-nav {
+                display: none;
+            }
+            body {
+                padding-bottom: 20px;
+            }
+            .tab-btn {
+                font-size: 0.85rem;
+                padding: 14px 18px;
+            }
+        }
+        @media (max-width: 400px) {
+            .region-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 5px;
+            }
+            .region-card {
+                font-size: 0.7rem;
+                padding: 8px 4px;
+                min-height: 40px;
+            }
+            .header .title {
+                font-size: 0.8rem;
+            }
+            .tab-btn {
+                font-size: 0.7rem;
+                padding: 10px 8px;
+            }
+        }
+        /* Collapsible */
+        .collapsible-header {
+            cursor: pointer;
+            font-weight: 700;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            user-select: none;
+        }
+        .collapsible-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .collapsible-body.open {
+            max-height: 2000px;
+        }
+        /* Vocab list */
+        .vocab-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .vocab-list li {
+            padding: 8px 10px;
+            background: var(--accent-light);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        .vocab-list li:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+        @media (max-width: 500px) {
+            .vocab-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--accent);
+            color: #fff;
+            padding: 6px 12px;
+            z-index: 999;
+            border-radius: 0 0 8px 8px;
+            transition: top 0.3s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- HEADER -->
+    <header class="header" role="banner">
+        <span class="title">🇫🇷 Unité 2 · Les Régions Françaises</span>
+        <div class="header-actions">
+            <button class="btn-icon" id="btnFocus" title="Modo Foco" aria-label="Ativar modo foco">🎯</button>
+            <button class="btn-icon" id="btnDark" title="Modo Escuro" aria-label="Alternar modo escuro">🌓</button>
+            <button class="btn-icon" id="btnPomodoro" title="Pomodoro 25min" aria-label="Iniciar Pomodoro">
+                ⏱️<span class="pomodoro-indicator" id="pomoIndicator">25:00</span>
+            </button>
+            <button class="btn-icon" id="btnSpeak" title="Ler em voz alta" aria-label="Ouvir texto">🔊</button>
+        </div>
+    </header>
+
+    <!-- FOCUS OVERLAY -->
+    <div class="focus-overlay" id="focusOverlay"></div>
+
+    <!-- MAIN -->
+    <main class="main-container" id="main-content">
+        <!-- Progress -->
+        <div class="progress-wrap" id="progressWrap">
+            <div class="progress-label"><span>📋 Progresso da unidade</span><span id="progressPercent">0/13 regiões</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <!-- Region selector -->
+        <nav class="region-grid" id="regionGrid" aria-label="Seleção de regiões"></nav>
+
+        <!-- Content panel -->
+        <section class="content-panel" id="contentPanel" aria-live="polite">
+            <div class="tab-nav" id="tabNav"></div>
+            <div id="tabContentContainer"></div>
+        </section>
+    </main>
+
+    <!-- BOTTOM NAV (mobile) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navegação rápida">
+        <button data-tab="0" class="active"><span class="nav-icon">📖</span>Info</button>
+        <button data-tab="1"><span class="nav-icon">📝</span>Vocab</button>
+        <button data-tab="2"><span class="nav-icon">🃏</span>Flash</button>
+        <button data-tab="3"><span class="nav-icon">✅</span>Ativ.</button>
+        <button data-tab="4"><span class="nav-icon">🌐</span>Diplo</button>
+    </nav>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function() {
+            // ============ DATA ============
+            const regionsData = [{
+                id: 'hauts-de-france',
+                name: 'Hauts-de-France',
+                emoji: '🌾',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Hauts-de-France (Picardie + Nord-Pas-de-Calais)</h3>
+                            <p><strong>Região agrícola</strong> do norte da França, com planícies extensas e o rio Somme. Cultiva-se sobretudo <em>le blé</em> (trigo) e <em>l'orge</em> (cevada).</p>
+                            <p><strong>Capitais:</strong> Amiens (~133 000 hab.) e Lille (~233 000 hab.). Lille é carrefour europeu, impulsionada pelo TGV que liga Paris, Londres, Bruxelas e Amsterdã.</p>
+                            <p class="fr-text">« La mise en service du TGV a donné un nouvel élan à l'économie. »</p>
+                            <div class="highlight-box">
+                                <strong>📍 A visitar:</strong> Catedral Notre-Dame d'Amiens (gótica, patrimônio UNESCO), os <em>hortillonnages</em> (jardins em ilhotas), Musée d'Art moderne de Villeneuve-d'Ascq, e Le Touquet-Paris-Plage.
+                            </div>
+                            <p><strong>👤 Personagens:</strong> Jules Verne (escreveu em Amiens), Henri Matisse (pintor), Dany Boon (ator, <em>Bienvenue chez les Ch'tis</em>).</p>
+                            <p><strong>🍽️ Gastronomia:</strong> <em>la bière, la flamiche</em> (torta salgada), <em>la crème Chantilly</em>.</p>
+                        </div>`,
+                    fr: `<em>La région Hauts-de-France regroupe la Picardie et le Nord-Pas-de-Calais. C'est une région agricole.</em>`
+                },
+                vocab: [
+                    { fr: 'le blé', pt: 'trigo' }, { fr: 'l\'orge', pt: 'cevada' }, { fr: 'la plaine',
+                        pt: 'planície' },
+                    { fr: 'le carrefour', pt: 'encruzilhada / ponto de encontro' }, { fr: 'la mine de charbon',
+                        pt: 'mina de carvão' },
+                    { fr: 'le chef-lieu', pt: 'capital administrativa' }, { fr: 'le patrimoine mondial',
+                        pt: 'patrimônio mundial' },
+                    { fr: 'les hortillonnages', pt: 'jardins flutuantes em ilhotas' }, { fr: 'la voile',
+                        pt: 'vela (esporte)' },
+                    { fr: 'le char à voile', pt: 'carro à vela' }, { fr: 'la flamiche',
+                    pt: 'torta salgada típica do Norte' },
+                    { fr: 'la bière', pt: 'cerveja' }
+                ],
+                quiz: [{
+                    q: 'Pourquoi le TGV a-t-il fait de Lille une ville plus dynamique ?',
+                    opts: ['Parce qu\'elle est devenue un carrefour européen',
+                        'Parce que le climat est meilleur',
+                        'Parce que les mines ont rouvert', 'Parce que la bière est célèbre'
+                    ],
+                    ans: 0,
+                    expl: 'O TGV colocou Lille no centro das ligações entre Paris, Londres, Bruxelas e Amsterdã.'
+                }, {
+                    q: 'Quel édifice à Amiens est classé au patrimoine mondial de l\'Unesco ?',
+                    opts: ['Le musée d\'Art moderne', 'La cathédrale Notre-Dame',
+                        'Les hortillonnages', 'Le Touquet'
+                    ],
+                    ans: 1,
+                    expl: 'A catedral Notre-Dame d\'Amiens é o mais vasto edifício gótico da França, UNESCO desde 1981.'
+                }, {
+                    q: 'Quelle spécialité gastronomique est associée à la Picardie ?',
+                    opts: ['La choucroute', 'La crème Chantilly', 'Le cassoulet',
+                        'La bouillabaisse'
+                    ],
+                    ans: 1,
+                    expl: 'A crème Chantilly é originária da Picardia.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p><strong>Lille</strong> é um exemplo clássico de <em>carrefour européen</em> — a cidade se beneficiou diretamente da integração europeia e do TGV. Para um diplomata brasileiro, conhecer a geopolítica das infraestruturas de transporte na UE é essencial.</p>
+                        <p><strong>Simulação:</strong> Você está em um jantar na Embaixada do Brasil em Paris. Um convidado francês menciona que é de Lille. Como você poderia comentar sobre a importância estratégica da região?</p>
+                        <p style="font-style:italic;color:var(--accent);">💬 "Ah, Lille ! Un véritable carrefour de l'Europe. Le TGV a transformé la ville, n'est-ce pas ?"</p>
+                        <p><strong>🔎 Comparação Brasil-França:</strong> Assim como o Nordeste brasileiro passou por reconversão econômica após o declínio de indústrias tradicionais, o Nord-Pas-de-Calais precisou se reinventar após o fechamento das minas de carvão (a última fechou em 1990).</p>
+                    </div>`
+            }, {
+                id: 'grand-est',
+                name: 'Grand Est',
+                emoji: '🍇',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Grand Est (Champagne-Ardenne + Alsace + Lorraine)</h3>
+                            <p>Região de <strong>forte identidade cultural</strong> e história conturbada. Entre 1871 e 1945, Alsácia e Lorena pertenceram ora à Alemanha, ora à França. São as únicas regiões onde se aplica o <em>concordat</em> (ensino religioso na escola pública).</p>
+                            <p><strong>Capitais:</strong> Strasbourg (~276 000 hab., sede do Conselho da Europa e do Parlamento Europeu), Reims (~184 000 hab., cidade das coroações reais), Metz (~118 000 hab.).</p>
+                            <p class="fr-text">« Strasbourg est le siège du Conseil de l'Europe et du Parlement européen. »</p>
+                            <p><strong>🍽️ Gastronomia:</strong> <em>le champagne, la quiche lorraine, la choucroute alsacienne, le kouglof, le riesling.</em></p>
+                        </div>`,
+                    fr: `<em>La région Grand Est a été créée par la fusion de la Champagne-Ardenne, de l'Alsace et de la Lorraine.</em>`
+                },
+                vocab: [
+                    { fr: 'le concordat', pt: 'concordata (acordo com a Santa Sé)' },
+                    { fr: 'le vignoble', pt: 'vinhedo' }, { fr: 'frontalière', pt: 'fronteiriça' },
+                    { fr: 'le siège', pt: 'sede (instituição)' }, { fr: 'sacré', pt: 'sagrado / coroado' },
+                    { fr: 'la choucroute', pt: 'chucrute' }, { fr: 'le kouglof', pt: 'bolo alsaciano' },
+                    { fr: 'le riesling', pt: 'vinho branco da Alsácia' }
+                ],
+                quiz: [{
+                    q: 'Pourquoi la ville de Reims est-elle mondialement connue ?',
+                    opts: ['Pour son champagne et le sacre des rois', 'Pour son Parlement',
+                        'Pour ses mines', 'Pour son port'
+                    ],
+                    ans: 0,
+                    expl: 'Reims é famosa pelo champagne e por ser o local de coroação dos reis desde Clóvis.'
+                }, {
+                    q: 'En quoi la situation de l\'Alsace et de la Lorraine est-elle particulière ?',
+                    opts: ['Elles ont une forte identité et une histoire partagée avec l\'Allemagne',
+                        'Elles sont au bord de la mer', 'Elles n\'ont pas de vignobles',
+                        'Elles sont indépendantes'
+                    ],
+                    ans: 0,
+                    expl: 'Alsácia e Lorena mudaram de mãos várias vezes entre França e Alemanha, criando uma identidade cultural única.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p><strong>Strasbourg</strong> é uma das capitais institucionais da União Europeia, sede do <em>Conseil de l'Europe</em> e do <em>Parlement européen</em>. Para um diplomata, conhecer o funcionamento dessas instituições é fundamental. O Brasil mantém relações próximas com a UE e frequentemente envia representantes a Strasbourg.</p>
+                        <p><strong>🔎 Comparação:</strong> A história de disputa territorial da Alsácia-Lorena lembra, em certa medida, as questões de fronteira na América do Sul — um diplomata deve sempre considerar o peso da história nas relações bilaterais.</p>
+                    </div>`
+            }, {
+                id: 'bourgogne',
+                name: 'Bourgogne-Franche-Comté',
+                emoji: '🍷',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Bourgogne-Franche-Comté</h3>
+                            <p>Região de <strong>vignobles renomados</strong>. A cultura da vinha existe desde a conquista romana. O <em>vignoble de la Côte d'Or</em> se estende por mais de 60 km. Dijon (~155 000 hab.) é a capital.</p>
+                            <p><strong>Franche-Comté:</strong> Tornou-se francesa em 1678. Besançon (~117 000 hab.) abriga a <em>citadelle</em> de Vauban, patrimônio UNESCO.</p>
+                            <p class="fr-text">« Le vignoble de la Côte d'Or : la voie royale pour les gastronomes ! »</p>
+                            <p><strong>👤 Personagens:</strong> Louis Pasteur, Gustave Eiffel, Victor Hugo, irmãos Lumière.</p>
+                        </div>`,
+                    fr: `<em>La Bourgogne-Franche-Comté regroupe la Bourgogne et la Franche-Comté.</em>`
+                },
+                vocab: [
+                    { fr: 'le vignoble', pt: 'vinhedo' }, { fr: 'la renommée', pt: 'renome / fama' },
+                    { fr: 'la citadelle', pt: 'cidadela / fortaleza' }, { fr: 'le bœuf bourguignon',
+                        pt: 'prato tradicional com vinho tinto' },
+                    { fr: 'la moutarde', pt: 'mostarda' }, { fr: 'le comté', pt: 'queijo do Jura' }
+                ],
+                quiz: [{
+                    q: 'À quelles œuvres associez-vous le nom de Gustave Eiffel ?',
+                    opts: ['La tour Eiffel et des ponts métalliques', 'Des tableaux impressionnistes',
+                        'Des romans', 'Des fromages'
+                    ],
+                    ans: 0,
+                    expl: 'Gustave Eiffel, nascido em Dijon, é famoso pela torre Eiffel e por pontes metálicas.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p>A <strong>gastronomia</strong> e o <strong>vinho</strong> são importantes ferramentas de <em>soft power</em> francês. A Bourgogne é um ícone mundial. Para um diplomata brasileiro, entender a cultura do vinho pode ser uma ponte em eventos sociais e negociações.</p>
+                        <p><strong>🔎 Comparação:</strong> Assim como a cachaça e o café são embaixadores do Brasil, o vinho da Borgonha é um embaixador da França no mundo.</p>
+                    </div>`
+            }, {
+                id: 'normandie',
+                name: 'Normandie',
+                emoji: '🐄',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Normandie</h3>
+                            <p>Região de paisagens variadas (colinas, <em>bocages</em>, florestas e 500 km de costa). É a região <strong>mais chuvosa</strong> da França! Suas praias foram palco do <strong>Desembarque Aliado em 1944</strong>.</p>
+                            <p><strong>Capitais:</strong> Rouen (~111 000 hab.) e Caen (~106 000 hab.).</p>
+                            <p class="fr-text">« C'est ici que les Américains ont débarqué en 1944. »</p>
+                            <p><strong>📍 A visitar:</strong> Casa de Monet em Giverny, Catedral de Rouen, Honfleur, <strong>Mont-Saint-Michel</strong> (patrimônio UNESCO, maiores marés da Europa continental: até 15 m de diferença!).</p>
+                        </div>`,
+                    fr: `<em>La Normandie est aussi la région la plus pluvieuse de France !</em>`
+                },
+                vocab: [
+                    { fr: 'le bocage', pt: 'paisagem de campos cercados por sebes' },
+                    { fr: 'débarquer', pt: 'desembarcar' }, { fr: 'la marée', pt: 'maré' },
+                    { fr: 'le camembert', pt: 'queijo camembert' }, { fr: 'le cidre', pt: 'sidra' },
+                    { fr: 'le calvados', pt: 'aguardente de maçã' }
+                ],
+                quiz: [{
+                    q: 'Pourquoi le Mont-Saint-Michel est-il très fréquenté ?',
+                    opts: ['Pour sa beauté, son histoire et les grandes marées',
+                        'Pour ses mines de charbon', 'Pour son champagne',
+                        'Pour ses stations de ski'
+                    ],
+                    ans: 0,
+                    expl: 'O Mont-Saint-Michel é um dos sites turísticos mais famosos da França, com as maiores marés da Europa continental.'
+                }, {
+                    q: 'Qu\'est-ce qu\'une « réponse de Normand » ?',
+                    opts: ['Une réponse ni oui ni non', 'Une réponse très rapide', 'Un poème',
+                        'Un fromage'
+                    ],
+                    ans: 0,
+                    expl: '« Réponse de Normand » é uma expressão para quando alguém não responde nem sim nem não — reflete o estereótipo da prudência normanda.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p>O <strong>Desembarque de 1944</strong> na Normandia é um marco da aliança transatlântica. As cerimônias anuais reúnem líderes mundiais. Para um diplomata brasileiro (o Brasil participou da 2ª Guerra ao lado dos Aliados), compreender a memória histórica francesa é crucial para o diálogo político.</p>
+                        <p><strong>Simulação:</strong> Você acompanha uma autoridade brasileira a uma cerimônia do 6 de junho na Normandia. Como expressar respeito por esse momento em francês?</p>
+                        <p style="font-style:italic;color:var(--accent);">💬 "C'est un honneur d'être ici. Nous n'oublions jamais le sacrifice de ceux qui ont débarqué pour la liberté."</p>
+                    </div>`
+            }, {
+                id: 'bretagne',
+                name: 'Bretagne',
+                emoji: '🌊',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Bretagne</h3>
+                            <p>Região mais a oeste da França, com forte identidade marítima. Tradicionalmente terra de <strong>marinheiros e agricultores</strong>, hoje é uma região rica graças ao turismo, agricultura modernizada e indústrias.</p>
+                            <p><strong>Capital:</strong> Rennes (~213 000 hab.).</p>
+                            <p class="fr-text">« Qui voit Ouessant voit son sang. » (diz-se da ilha de Ouessant, perigosa com mar ruim)</p>
+                            <p><strong>📍 A visitar:</strong> Saint-Malo (cidade murada), ilha de Ouessant, <strong>Festival Interceltique de Lorient</strong> (música celta internacional).</p>
+                        </div>`,
+                    fr: `<em>La Bretagne est la région la plus à l'ouest de la France.</em>`
+                },
+                vocab: [
+                    { fr: 'le granit', pt: 'granito' }, { fr: 'le dicton', pt: 'ditado popular' },
+                    { fr: 'les remparts', pt: 'muralhas' }, { fr: 'la crêpe', pt: 'crepe / panqueca' },
+                    { fr: 'les crustacés', pt: 'crustáceos' }, { fr: 'le cidre', pt: 'sidra' }
+                ],
+                quiz: [{
+                    q: 'Pourquoi la Bretagne est-elle devenue une région riche ?',
+                    opts: ['Grâce aux grands travaux, au TGV et aux nouvelles entreprises',
+                        'Grâce aux mines d\'or', 'Grâce au pétrole', 'Grâce au chocolat'
+                    ],
+                    ans: 0,
+                    expl: 'A Bretanha, antes pobre, tornou-se rica com a melhoria da comunicação (estradas, TGV) e a criação de novas empresas.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p>A <strong>identidade regional</strong> bretã é forte, com língua e cultura celtas. Para um diplomata, isso ilustra a diversidade interna da França — um país unitário mas com regionalismos vivos. O <strong>Festival Interceltique</strong> é um exemplo de diplomacia cultural que atrai povos celtas do mundo todo.</p>
+                    </div>`
+            }, {
+                id: 'centre-val-de-loire',
+                name: 'Centre-Val de Loire',
+                emoji: '🏰',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Centre-Val de Loire</h3>
+                            <p>Região dos <strong>châteaux royaux da Renascença</strong>: Blois, Chenonceaux, Chambord, Azay-le-Rideau. Clima ameno, paisagens variadas e muito turismo histórico.</p>
+                            <p><strong>Cidades:</strong> Orléans (~117 000 hab.), Nantes (~303 000 hab., Pays de la Loire).</p>
+                            <p class="fr-text">« Léonard de Vinci meurt à Amboise (1519). »</p>
+                        </div>`,
+                    fr: `<em>Ces régions ont plusieurs points communs : la Loire, la douceur du climat et les châteaux royaux.</em>`
+                },
+                vocab: [
+                    { fr: 'le château', pt: 'castelo' }, { fr: 'la Renaissance', pt: 'Renascença' },
+                    { fr: 'le vestige', pt: 'vestígio' }, { fr: 'l\'ostréiculture', pt: 'criação de ostras' },
+                    { fr: 'la tarte Tatin', pt: 'torta de maçã caramelizada' }
+                ],
+                quiz: [{
+                    q: 'Quels types de tourisme trouve-t-on dans ces régions ?',
+                    opts: ['Tourisme historique et culturel (châteaux)', 'Tourisme de ski',
+                        'Tourisme volcanique', 'Tourisme désertique'
+                    ],
+                    ans: 0,
+                    expl: 'O Centre-Val de Loire é famoso pelos castelos renascentistas e pelo turismo histórico-cultural.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p>Os <strong>castelos do Loire</strong> são frequentemente usados pela diplomacia francesa para eventos de prestígio. Receber convidados estrangeiros em um château é uma demonstração de <em>soft power</em> cultural. Conhecer a história da Renascença francesa é um diferencial para qualquer diplomata.</p>
+                    </div>`
+            }, {
+                id: 'ile-de-france',
+                name: 'Île-de-France',
+                emoji: '🗼',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Île-de-France</h3>
+                            <p>Região ao redor de Paris, a <strong>mais populosa</strong> da França (~12 milhões de hab.). Concentra empresas, bancos, administrações e decisões políticas. É o <strong>primeiro destino turístico mundial</strong> (30 milhões de visitantes/ano).</p>
+                            <p><strong>"Petite couronne":</strong> Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne. <strong>"Grande couronne":</strong> Essonne, Yvelines, Val-d'Oise, Seine-et-Marne.</p>
+                            <p class="fr-text">« L'Île-de-France est synonyme de grandes cités bétonnées et de longs trajets pour certains banlieusards. »</p>
+                        </div>`,
+                    fr: `<em>L'Île-de-France occupe une place centrale administrativement, démographiquement, économiquement et politiquement.</em>`
+                },
+                vocab: [
+                    { fr: 'la couronne', pt: 'coroa / anel metropolitano' },
+                    { fr: 'le banlieusard', pt: 'morador do subúrbio' },
+                    { fr: 'le Francilien', pt: 'habitante da Île-de-France' },
+                    { fr: 'la guinguette', pt: 'bar/restaurante à beira d\'água' },
+                    { fr: 'bétonné', pt: 'concretado / cheio de concreto' }
+                ],
+                quiz: [{
+                    q: 'Pourquoi l\'Île-de-France occupe-t-elle une position centrale en France ?',
+                    opts: [
+                        'Pour des raisons historiques, géographiques et parce que Paris y est située',
+                        'Parce qu\'il y a la mer', 'Parce que c\'est une île',
+                        'Parce qu\'il n\'y a pas d\'autres villes'
+                    ],
+                    ans: 0,
+                    expl: 'A posição central se deve à história, à geografia e ao fato de Paris, a capital, estar localizada ali.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p>A <strong>Île-de-France</strong> é o centro nevrálgico da diplomacia na França. A maioria das embaixadas está em Paris. O projeto do <strong>Grand Paris</strong> (em estudo desde 2008) visa modernizar a metrópole. Para um diplomata brasileiro, entender a geopolítica urbana da região é essencial — inclusive os desafios das <em>banlieues</em>, que frequentemente aparecem no noticiário internacional.</p>
+                        <p><strong>🔎 Comparação:</strong> Assim como Brasília concentra o poder político brasileiro, Paris concentra o poder político, econômico e cultural francês — mas com uma desigualdade territorial que lembra o contraste entre o Plano Piloto e as cidades-satélites.</p>
+                    </div>`
+            }, {
+                id: 'paris',
+                name: 'Paris',
+                emoji: '🥐',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Paris</h3>
+                            <p>105 km², 2,2 milhões de habitantes. Capital não gigantesca, que se pode percorrer a pé. Guarda marcas de todos os períodos históricos.</p>
+                            <p><strong>Monumentos históricos:</strong> Louvre, Notre-Dame, Tour Eiffel, Sacré-Cœur, Champs-Élysées, place de la Concorde, place des Vosges.</p>
+                            <p><strong>Paris mudou:</strong> Centre Pompidou, Pirâmide do Louvre, BNF, Grande Arche de la Défense, Opéra Bastille. Paris é menos populosa hoje (preço dos imóveis, perda de empregos industriais), mas as <em>banlieues</em> bem conectadas quase fazem parte da cidade.</p>
+                            <p class="fr-text">« Paris est la ville des cafés. »</p>
+                        </div>`,
+                    fr: `<em>105 km², 2,2 millions d'habitants : Paris n'est pas une capitale gigantesque.</em>`
+                },
+                vocab: [
+                    { fr: 'l\'arrondissement', pt: 'distrito administrativo' },
+                    { fr: 'le quartier', pt: 'bairro' }, { fr: 'le promeneur', pt: 'o passeante' },
+                    { fr: 'intramuros', pt: 'dentro dos muros / dentro da cidade' },
+                    { fr: 'la banlieue', pt: 'subúrbio / periferia' }
+                ],
+                quiz: [{
+                    q: 'Combien d\'arrondissements compte Paris ?',
+                    opts: ['20', '10', '30', '15'],
+                    ans: 0,
+                    expl: 'Paris tem 20 arrondissements, organizados em forma de "caracol" (escargot).'
+                }, {
+                    q: 'Où se trouve le Musée du Louvre ?',
+                    opts: ['Dans le 1er arrondissement', 'Dans le 18e', 'À la Défense',
+                        'À Versailles'
+                    ],
+                    ans: 0,
+                    expl: 'O Musée du Louvre fica no 1º arrondissement de Paris.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p><strong>Paris</strong> é uma das cidades-sede da diplomacia mundial. Abriga a <strong>UNESCO</strong> (7º arr.), a <strong>OCDE</strong> (16º arr.), e inúmeras representações diplomáticas. Para um candidato ao CACD, conhecer Paris é quase uma obrigação profissional — especialmente os <em>beaux quartiers</em> onde se concentram as embaixadas (16º, 7º, 8º arr.).</p>
+                        <p><strong>Simulação:</strong> Você precisa ir da Embaixada do Brasil (a 1,5 km da Place de l'Étoile) até a UNESCO para uma reunião. Qual seria o trajeto mais lógico?</p>
+                    </div>`
+            }, {
+                id: 'auvergne-rhone-alpes',
+                name: 'Auvergne-Rhône-Alpes',
+                emoji: '🏔️',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Auvergne-Rhône-Alpes</h3>
+                            <p>Região heterogênea que inclui o <strong>Macieço Central</strong> (vulcões extintos, fontes termais) e os <strong>Alpes</strong> (Mont Blanc, 4.808 m, o mais alto da Europa).</p>
+                            <p><strong>Capitais:</strong> Lyon (~1,4 milhão na aglomeração), Clermont-Ferrand (~141 000 hab.), Limoges (~134 000 hab.).</p>
+                            <p><strong>📍 A visitar:</strong> Parque dos Vulcões, Théâtre Romain de Lyon, Fête des Lumières (8 de dezembro), Annecy (a "Veneza dos Alpes"), Mont Blanc.</p>
+                        </div>`,
+                    fr: `<em>Rhône-Alpes est la deuxième région économique de France.</em>`
+                },
+                vocab: [
+                    { fr: 'le volcan', pt: 'vulcão' }, { fr: 'la source thermale', pt: 'fonte termal' },
+                    { fr: 'le sommet', pt: 'cume / pico' }, { fr: 'la fondue savoyarde',
+                        pt: 'fondue de queijo da Saboia' },
+                    { fr: 'le reblochon', pt: 'queijo da Saboia' }
+                ],
+                quiz: [{
+                    q: 'Pourquoi la région Rhône-Alpes est-elle touristique ?',
+                    opts: ['Pour les sports d\'hiver, les lacs et la gastronomie',
+                        'Pour le désert', 'Pour les plages tropicales', 'Pour les volcans actifs'
+                    ],
+                    ans: 0,
+                    expl: 'Rhône-Alpes atrai turistas pelos esportes de inverno nos Alpes, lagos como o de Annecy, e a gastronomia de Lyon.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p><strong>Lyon</strong> é a segunda cidade da França em importância diplomática e econômica. Sedia a <strong>Interpol</strong> e é um hub de comércio internacional. Para um diplomata brasileiro, Lyon pode ser uma porta de entrada para negócios com a região Auvergne-Rhône-Alpes, especialmente nos setores de biotecnologia e indústria.</p>
+                    </div>`
+            }, {
+                id: 'paca-corse',
+                name: 'PACA & Corse',
+                emoji: '☀️',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 PACA (Provence-Alpes-Côte d'Azur) & Corse</h3>
+                            <p>A PACA evoca <strong>sol, mar e sotaque do sul</strong>. Turismo, alta tecnologia (Sophia-Antipolis) e imigração marcam a região. Marseille (~1,8 milhão na aglomeração) é o primeiro porto francês.</p>
+                            <p><strong>Corse (Córsega):</strong> "Île de Beauté", com 1.000 km de costas e montanhas. Forte identidade cultural, língua corsa. Ajaccio (~66.000 hab.) é a capital, onde nasceu <strong>Napoleão Bonaparte</strong>.</p>
+                            <p class="fr-text">« J'aime les pays où l'on a besoin d'ombre. » — Stendhal</p>
+                        </div>`,
+                    fr: `<em>La région PACA évoque le soleil, la mer et l'accent du midi.</em>`
+                },
+                vocab: [
+                    { fr: 'la station balnéaire', pt: 'estação balneária / resort de praia' },
+                    { fr: 'l\'exode rural', pt: 'êxodo rural' }, { fr: 'le maquis', pt: 'vegetação mediterrânea' },
+                    { fr: 'la bouillabaisse', pt: 'sopa de peixes marselhesa' },
+                    { fr: 'la ratatouille', pt: 'ratatouille (prato de legumes)' }
+                ],
+                quiz: [{
+                    q: 'Quel personnage célèbre est né à Ajaccio ?',
+                    opts: ['Napoléon 1er', 'Victor Hugo', 'Jules Verne',
+                        'Saint-Exupéry'],
+                    ans: 0,
+                    expl: 'Napoleão Bonaparte nasceu em Ajaccio, na Córsega, em 1769.'
+                }, {
+                    q: 'Qu\'est-ce que le MUCEM à Marseille ?',
+                    opts: ['Le Musée des Civilisations de l\'Europe et de la Méditerranée',
+                        'Un stade de football', 'Une plage', 'Un aéroport'],
+                    ans: 0,
+                    expl: 'O MUCEM é o Museu das Civilizações da Europa e do Mediterrâneo, na entrada do porto de Marselha.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p><strong>Marseille</strong> é uma cidade estratégica para as relações euromediterrâneas. O <strong>MUCEM</strong> simboliza o diálogo entre as culturas da Europa e do Mediterrâneo — tema central para a diplomacia brasileira, que também busca pontes com a África e o Oriente Médio. A <strong>Córsega</strong>, com sua identidade forte, lembra a importância de respeitar as autonomias regionais em negociações internacionais.</p>
+                        <p><strong>🔎 Comparação:</strong> A Córsega tem um debate sobre autonomia que ecoa discussões sobre federalismo e autonomia regional no Brasil.</p>
+                    </div>`
+            }, {
+                id: 'occitanie',
+                name: 'Occitanie',
+                emoji: '🏛️',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Occitanie (Languedoc-Roussillon + Midi-Pyrénées)</h3>
+                            <p>Região que leva o nome da <strong>langue d'oc</strong> (a língua do sul da França medieval). Toulouse (~472 000 hab.), a "Ville Rose", é o polo aeroespacial da Europa (Airbus). Montpellier (~280 000 hab.) é uma cidade universitária dinâmica.</p>
+                            <p><strong>📍 A visitar:</strong> Canal du Midi (UNESCO), arènes de Nîmes, Albi ("Ville Rouge"), Cévennes.</p>
+                        </div>`,
+                    fr: `<em>La langue d'oc est un petit mot qui est devenu « oui ».</em>`
+                },
+                vocab: [
+                    { fr: 'la langue d\'oc', pt: 'língua de oc (occitano)' },
+                    { fr: 'le canal', pt: 'canal' }, { fr: 'aérospatiale', pt: 'aeroespacial' },
+                    { fr: 'le cassoulet', pt: 'prato com feijão branco e carne' },
+                    { fr: 'le roquefort', pt: 'queijo roquefort' }
+                ],
+                quiz: [{
+                    q: 'Pourquoi Toulouse est-elle appelée « Ville rose » ?',
+                    opts: ['À cause de la couleur de ses briques', 'À cause des roses',
+                        'À cause du coucher de soleil', 'À cause du vin rosé'],
+                    ans: 0,
+                    expl: 'Toulouse é chamada "Ville Rose" por causa da cor rosada dos tijolos usados em sua arquitetura.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p><strong>Toulouse</strong> é o centro da indústria aeroespacial europeia (Airbus, Ariane). Para o Brasil, que possui acordo de cooperação espacial com a França (lançamento de satélites em Kourou, na Guiana Francesa), Toulouse é uma cidade-chave. A <strong>cooperação espacial</strong> é um dos pilares da relação Brasil-França.</p>
+                    </div>`
+            }, {
+                id: 'nouvelle-aquitaine',
+                name: 'Nouvelle-Aquitaine',
+                emoji: '🍷',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Nouvelle-Aquitaine</h3>
+                            <p>A maior região da França (em área). Inclui o <strong>vignoble bordelais</strong>, o <strong>Futuroscope</strong> de Poitiers, o <strong>marais poitevin</strong> e <strong>Biarritz</strong> (praia dos surfistas, lançada pela imperatriz Eugénie).</p>
+                            <p><strong>Capital:</strong> Bordeaux (~239 000 hab.), porto histórico classificado UNESCO.</p>
+                        </div>`,
+                    fr: `<em>Le nom de cette région vient du latin « pays des eaux ».</em>`
+                },
+                vocab: [
+                    { fr: 'le marais', pt: 'pântano / charco' }, { fr: 'le vignoble', pt: 'vinhedo' },
+                    { fr: 'le surf', pt: 'surfe' }, { fr: 'le cognac', pt: 'conhaque' },
+                    { fr: 'le magret', pt: 'peito de pato' }
+                ],
+                quiz: [{
+                    q: 'Qu\'est-ce que le Futuroscope de Poitiers ?',
+                    opts: ['Un parc scientifique et technologique', 'Un château Renaissance',
+                        'Une plage', 'Un volcan'
+                    ],
+                    ans: 0,
+                    expl: 'O Futuroscope é o "parque europeu da imagem e da comunicação", inaugurado em 1987.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p><strong>Bordeaux</strong> é um exemplo de cidade que se reinventou, passando de porto histórico a destino turístico e polo de qualidade de vida. A linha TGV que a conecta a Paris em 2 horas transformou sua economia — um case interessante para diplomatas que lidam com desenvolvimento regional.</p>
+                    </div>`
+            }, {
+                id: 'dom',
+                name: 'Les DOM',
+                emoji: '🏝️',
+                info: {
+                    pt: `
+                        <div class="info-section">
+                            <h3>🇫🇷 Les DOM (Départements d'Outre-Mer)</h3>
+                            <p><strong>Guadeloupe, Martinique, Guyane, Réunion, Mayotte, Saint-Pierre-et-Miquelon.</strong> Regiões francesas fora do Hexágono. As leis francesas se aplicam, mas podem ser adaptadas às circunstâncias locais.</p>
+                            <p><strong>Guyane:</strong> Na América do Sul, faz fronteira com o Brasil! Abriga o <strong>centro espacial de Kourou</strong>, de onde é lançada a fusée Ariane. População: ~132 000 hab.</p>
+                            <p class="fr-text">« Les régions d'outre-mer sont à la fois région et département. »</p>
+                        </div>`,
+                    fr: `<em>Situées hors de l'Hexagone, ce sont les régions françaises d'outre-mer.</em>`
+                },
+                vocab: [
+                    { fr: 'l\'Hexagone', pt: 'França metropolitana (forma hexagonal)' },
+                    { fr: 'le bagne', pt: 'colônia penal' }, { fr: 'le créole', pt: 'crioulo (língua)' },
+                    { fr: 'le métissage', pt: 'mestiçagem' }, { fr: 'la fusée', pt: 'foguete' },
+                    { fr: 'le forçat', pt: 'prisioneiro / condenado' }
+                ],
+                quiz: [{
+                    q: 'Où se trouve le centre spatial de Kourou ?',
+                    opts: ['En Guyane française', 'À Paris', 'En Martinique', 'À La Réunion'],
+                    ans: 0,
+                    expl: 'O centro espacial de Kourou fica na Guiana Francesa, na América do Sul, fazendo fronteira com o Brasil.'
+                }, {
+                    q: 'Les DOM sont-elles des régions comme les autres ?',
+                    opts: ['Oui, mais avec des adaptations locales', 'Non, elles sont indépendantes',
+                        'Oui, exactement comme les autres',
+                        'Non, elles n\'ont pas de lien avec la France'],
+                    ans: 0,
+                    expl: 'Os DOM são regiões francesas, mas as leis podem ser adaptadas às circunstâncias locais.'
+                }],
+                diplo: `
+                    <div class="diplo-box">
+                        <h4>🌐 Olhar Diplomático</h4>
+                        <p>A <strong>Guiana Francesa</strong> faz fronteira com o Brasil (Amapá)! É a única fronteira terrestre entre o Brasil e a França (e, portanto, com a União Europeia). A cooperação Brasil-França no <strong>centro espacial de Kourou</strong> é estratégica. Para um diplomata brasileiro, conhecer a Guiana Francesa é fundamental — é uma ponte direta com a Europa em território sul-americano.</p>
+                        <p><strong>🔎 Comparação:</strong> Assim como o Brasil tem regiões com forte identidade cultural, os DOM franceses têm suas próprias línguas (crioulos) e culturas, enriquecendo a diversidade da França.</p>
+                    </div>`
+            }];
+
+            // ============ STATE ============
+            let currentRegionId = 'hauts-de-france';
+            let currentTab = 0;
+            let completedRegions = JSON.parse(localStorage.getItem('completedRegions') || '{}');
+            let darkMode = localStorage.getItem('darkMode') === 'true';
+            let focusMode = false;
+            let pomodoroRunning = false;
+            let pomodoroSeconds = 25 * 60;
+            let pomodoroInterval = null;
+            const tabNames = ['Info', 'Vocabulaire', 'Flashcards', 'Activités', 'Diplomatie'];
+            const tabIcons = ['📖', '📝', '🃏', '✅', '🌐'];
+
+            // Flashcard state
+            let flashcardData = [];
+            let flashcardIndex = 0;
+            let flashcardFlipped = false;
+            let flashcardLeitner = {}; // word -> box (0,1,2)
+
+            // Quiz state
+            let quizAnswered = {};
+
+            // ============ DOM REFS ============
+            const $ = (sel) => document.querySelector(sel);
+            const $$ = (sel) => document.querySelectorAll(sel);
+
+            const regionGrid = $('#regionGrid');
+            const contentPanel = $('#contentPanel');
+            const tabNav = $('#tabNav');
+            const tabContentContainer = $('#tabContentContainer');
+            const focusOverlay = $('#focusOverlay');
+            const progressFill = $('#progressFill');
+            const progressPercent = $('#progressPercent');
+            const toast = $('#toast');
+            const bottomNav = $('#bottomNav');
+            const btnFocus = $('#btnFocus');
+            const btnDark = $('#btnDark');
+            const btnPomodoro = $('#btnPomodoro');
+            const btnSpeak = $('#btnSpeak');
+            const pomoIndicator = $('#pomoIndicator');
+
+            // ============ FUNCTIONS ============
+            function getRegionData(id) {
+                return regionsData.find(r => r.id === id) || regionsData[0];
+            }
+
+            function saveCompleted() {
+                localStorage.setItem('completedRegions', JSON.stringify(completedRegions));
+            }
+
+            function updateProgress() {
+                const total = regionsData.length;
+                const done = Object.keys(completedRegions).filter(k => completedRegions[k]).length;
+                const pct = Math.round((done / total) * 100);
+                progressFill.style.width = pct + '%';
+                progressPercent.textContent = done + '/' + total + ' regiões';
+            }
+
+            function markRegionComplete(id) {
+                completedRegions[id] = true;
+                saveCompleted();
+                updateProgress();
+                renderRegionGrid();
+            }
+
+            function showToast(msg, duration = 2000) {
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toast._timeout);
+                toast._timeout = setTimeout(() => toast.classList.remove('show'), duration);
+            }
+
+            function speakText(text) {
+                if (!('speechSynthesis' in window)) {
+                    showToast('🔇 Leitura em voz não suportada neste navegador.');
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'fr-FR';
+                utter.rate = 0.85;
+                window.speechSynthesis.speak(utter);
+                showToast('🔊 Ouvindo...');
+            }
+
+            function toggleDarkMode() {
+                darkMode = !darkMode;
+                document.body.classList.toggle('dark', darkMode);
+                localStorage.setItem('darkMode', darkMode);
+                btnDark.classList.toggle('active', darkMode);
+                btnDark.textContent = darkMode ? '🌙' : '🌓';
+            }
+
+            function toggleFocusMode() {
+                focusMode = !focusMode;
+                focusOverlay.classList.toggle('active', focusMode);
+                contentPanel.classList.toggle('focused', focusMode);
+                btnFocus.classList.toggle('active', focusMode);
+                if (focusMode) {
+                    contentPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    showToast('🎯 Modo Foco ativado');
+                } else {
+                    showToast('Modo Foco desativado');
+                }
+            }
+
+            function startPomodoro() {
+                if (pomodoroRunning) {
+                    clearInterval(pomodoroInterval);
+                    pomodoroRunning = false;
+                    pomoIndicator.classList.remove('running');
+                    pomoIndicator.textContent = '25:00';
+                    pomodoroSeconds = 25 * 60;
+                    btnPomodoro.classList.remove('active');
+                    showToast('⏹️ Pomodoro parado');
+                    return;
+                }
+                pomodoroRunning = true;
+                pomodoroSeconds = 25 * 60;
+                btnPomodoro.classList.add('active');
+                pomoIndicator.classList.add('running');
+                updatePomodoroDisplay();
+                showToast('🍅 Pomodoro 25min iniciado!');
+                pomodoroInterval = setInterval(() => {
+                    pomodoroSeconds--;
+                    updatePomodoroDisplay();
+                    if (pomodoroSeconds <= 0) {
+                        clearInterval(pomodoroInterval);
+                        pomodoroRunning = false;
+                        btnPomodoro.classList.remove('active');
+                        pomoIndicator.classList.remove('running');
+                        pomoIndicator.textContent = '⏰';
+                        showToast('🍅 Pomodoro concluído! Hora de uma pausa de 5 min. 😊',
+                            4000);
+                        setTimeout(() => {
+                            pomoIndicator.textContent = '25:00';
+                            pomodoroSeconds = 25 * 60;
+                        }, 3000);
+                    }
+                }, 1000);
+            }
+
+            function updatePomodoroDisplay() {
+                const m = Math.floor(pomodoroSeconds / 60);
+                const s = pomodoroSeconds % 60;
+                pomoIndicator.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+            }
+
+            function renderRegionGrid() {
+                regionGrid.innerHTML = regionsData.map(r => {
+                    const sel = r.id === currentRegionId ? ' selected' : '';
+                    const done = completedRegions[r.id] ? ' ✅' : '';
+                    return `<button class="region-card${sel}" data-id="${r.id}" aria-label="${r.name}">
+                ${r.emoji} ${r.name}${done}
+              </button>`;
+                }).join('');
+                // Event listeners
+                regionGrid.querySelectorAll('.region-card').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentRegionId = btn.dataset.id;
+                        currentTab = 0;
+                        renderAll();
+                        contentPanel.scrollIntoView({ behavior: 'smooth',
+                            block: 'start' });
+                        if (focusMode) {
+                            contentPanel.classList.add('focused');
+                        }
+                    });
+                });
+            }
+
+            function renderTabNav() {
+                tabNav.innerHTML = tabNames.map((name, i) =>
+                    `<button class="tab-btn${i === currentTab ? ' active' : ''}" data-tab="${i}">${tabIcons[i]} ${name}</button>`
+                ).join('');
+                tabNav.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentTab = parseInt(btn.dataset.tab);
+                        renderTabContent();
+                        updateTabUI();
+                    });
+                });
+            }
+
+            function updateTabUI() {
+                tabNav.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                    btn.classList.toggle('active', i === currentTab);
+                });
+                bottomNav.querySelectorAll('button').forEach((btn, i) => {
+                    btn.classList.toggle('active', i === currentTab);
+                });
+            }
+
+            function renderTabContent() {
+                const region = getRegionData(currentRegionId);
+                let html = '';
+                switch (currentTab) {
+                    case 0: // Info
+                        html = region.info.pt + (region.info.fr ?
+                            `<p class="fr-text" style="margin-top:12px;">${region.info.fr}</p>` : '');
+                        break;
+                    case 1: // Vocabulaire
+                        html =
+                            `<h3 style="margin-bottom:10px;">📝 Vocabulaire de ${region.name}</h3><ul class="vocab-list">`;
+                        region.vocab.forEach(v => {
+                            html +=
+                                `<li data-fr="${v.fr}" data-pt="${v.pt}" class="vocab-item" tabindex="0">🇫🇷 <strong>${v.fr}</strong> — ${v.pt}</li>`;
+                        });
+                        html +=
+                            '</ul><p style="font-size:0.8rem;color:var(--text-light);margin-top:8px;">Clique em uma palavra para ouvi-la e adicioná-la aos flashcards.</p>';
+                        break;
+                    case 2: // Flashcards
+                        flashcardData = [...region.vocab];
+                        flashcardIndex = 0;
+                        flashcardFlipped = false;
+                        flashcardLeitner = {};
+                        flashcardData.forEach(v => { flashcardLeitner[v.fr] = 0; });
+                        html = renderFlashcardHTML();
+                        break;
+                    case 3: // Activités
+                        quizAnswered = {};
+                        html =
+                            `<h3 style="margin-bottom:10px;">✅ Activités — ${region.name}</h3><p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px;">Responda às perguntas em francês.</p>`;
+                        region.quiz.forEach((q, qi) => {
+                            html +=
+                                `<div class="quiz-item" data-qindex="${qi}"><p>${qi+1}. ${q.q}</p><div class="quiz-options">`;
+                            q.opts.forEach((opt, oi) => {
+                                html +=
+                                    `<button class="quiz-opt" data-opt="${oi}" data-qindex="${qi}">${opt}</button>`;
+                            });
+                            html +=
+                                `</div><div class="feedback-msg" id="feedback-${qi}"></div></div>`;
+                        });
+                        html +=
+                            '<button id="btnCheckAll" style="margin-top:12px;padding:10px 20px;border-radius:20px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;font-weight:600;">✅ Verificar todas</button>';
+                        break;
+                    case 4: // Diplomatie
+                        html = region.diplo ||
+                            '<p style="color:var(--text-light);">Informações diplomáticas em breve.</p>';
+                        break;
+                }
+                tabContentContainer.innerHTML = `<div class="tab-content active">${html}</div>`;
+                // Post-render bindings
+                bindTabContentEvents(region);
+                updateTabUI();
+            }
+
+            function renderFlashcardHTML() {
+                if (flashcardData.length === 0) return '<p>Nenhum vocabulário disponível.</p>';
+                const v = flashcardData[flashcardIndex];
+                const total = flashcardData.length;
+                const box = flashcardLeitner[v.fr] || 0;
+                const boxLabel = ['🟢 Nova', '🟡 Revisão', '🔴 Difícil'][box];
+                return `
+              <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" id="flashcard">
+                  <div class="flashcard-face flashcard-front">${v.fr}</div>
+                  <div class="flashcard-face flashcard-back">${v.pt}</div>
+                </div>
+              </div>
+              <div class="fc-counter">${flashcardIndex+1} / ${total} — ${boxLabel}</div>
+              <div class="flashcard-controls">
+                <button class="fc-btn hard" id="fcHard">😰 Difícil</button>
+                <button class="fc-btn easy" id="fcEasy">😊 Fácil</button>
+                <button class="fc-btn" id="fcNext" style="border-color:var(--accent);color:var(--accent);">▶️ Próximo</button>
+              </div>
+              <p style="text-align:center;font-size:0.8rem;color:var(--text-light);">Toque no card para virar • Arraste no mobile</p>`;
+            }
+
+            function bindTabContentEvents(region) {
+                // Vocab clicks
+                $$('.vocab-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        const fr = item.dataset.fr;
+                        speakText(fr);
+                        // Add to flashcard queue
+                        if (!flashcardData.find(v => v.fr === fr)) {
+                            flashcardData.push({ fr: fr, pt: item.dataset.pt });
+                            flashcardLeitner[fr] = 0;
+                        }
+                        showToast('🔊 ' + fr);
+                    });
+                });
+
+                // Flashcard events
+                const fcContainer = $('#flashcardContainer');
+                const fc = $('#flashcard');
+                if (fc && fcContainer) {
+                    fcContainer.addEventListener('click', () => {
+                        flashcardFlipped = !flashcardFlipped;
+                        fc.classList.toggle('flipped', flashcardFlipped);
+                    });
+                    // Touch swipe
+                    let touchStartX = 0;
+                    fcContainer.addEventListener('touchstart', (e) => {
+                        touchStartX = e.touches[0].clientX;
+                    }, { passive: true });
+                    fcContainer.addEventListener('touchend', (e) => {
+                        const diff = e.changedTouches[0].clientX - touchStartX;
+                        if (Math.abs(diff) > 60) {
+                            if (diff > 0) handleFlashcardEasy();
+                            else handleFlashcardHard();
+                        }
+                    });
+                }
+                const fcHard = $('#fcHard');
+                const fcEasy = $('#fcEasy');
+                const fcNext = $('#fcNext');
+                if (fcHard) fcHard.addEventListener('click', (e) => { e.stopPropagation();
+                    handleFlashcardHard(); });
+                if (fcEasy) fcEasy.addEventListener('click', (e) => { e.stopPropagation();
+                    handleFlashcardEasy(); });
+                if (fcNext) fcNext.addEventListener('click', (e) => { e.stopPropagation();
+                    nextFlashcard(); });
+
+                // Quiz events
+                $$('.quiz-opt').forEach(opt => {
+                    opt.addEventListener('click', () => {
+                        const qi = parseInt(opt.dataset.qindex);
+                        if (quizAnswered[qi]) return;
+                        const oi = parseInt(opt.dataset.opt);
+                        const q = region.quiz[qi];
+                        const correct = oi === q.ans;
+                        opt.classList.add(correct ? 'correct' : 'wrong');
+                        const feedbackEl = $('#feedback-' + qi);
+                        if (feedbackEl) {
+                            feedbackEl.textContent = correct ? '✅ ' + q.expl :
+                                '❌ ' + q.expl;
+                            feedbackEl.style.color = correct ? 'var(--success)' :
+                                'var(--danger)';
+                        }
+                        quizAnswered[qi] = true;
+                        if (correct) {
+                            showToast('✅ Bonne réponse !');
+                        }
+                        // Check if all answered
+                        checkAllQuizAnswered(region);
+                    });
+                });
+
+                const btnCheckAll = $('#btnCheckAll');
+                if (btnCheckAll) {
+                    btnCheckAll.addEventListener('click', () => {
+                        region.quiz.forEach((q, qi) => {
+                            if (!quizAnswered[qi]) {
+                                const correctOpt = $$(`.quiz-opt[data-qindex="${qi}"][data-opt="${q.ans}"]`)[0];
+                                if (correctOpt) correctOpt.classList.add(
+                                    'correct');
+                                const feedbackEl = $('#feedback-' + qi);
+                                if (feedbackEl) {
+                                    feedbackEl.textContent = 'ℹ️ ' + q.expl;
+                                    feedbackEl.style.color = 'var(--accent)';
+                                }
+                                quizAnswered[qi] = true;
+                            }
+                        });
+                        checkAllQuizAnswered(region);
+                        showToast('📋 Todas as respostas reveladas');
+                    });
+                }
+            }
+
+            function handleFlashcardEasy() {
+                const v = flashcardData[flashcardIndex];
+                flashcardLeitner[v.fr] = Math.min(2, (flashcardLeitner[v.fr] || 0) + 1);
+                showToast('😊 ' + v.fr + ' → movida para revisão menos frequente');
+                nextFlashcard();
+            }
+
+            function handleFlashcardHard() {
+                const v = flashcardData[flashcardIndex];
+                flashcardLeitner[v.fr] = 0;
+                showToast('😰 ' + v.fr + ' → voltará com mais frequência');
+                nextFlashcard();
+            }
+
+            function nextFlashcard() {
+                flashcardFlipped = false;
+                // Leitner: prioritize lower boxes
+                const sorted = [...flashcardData].sort((a, b) => (flashcardLeitner[a.fr] || 0) - (
+                    flashcardLeitner[b.fr] || 0));
+                if (sorted.length > 0) {
+                    // 70% chance of next in order, 30% random from low boxes
+                    if (Math.random() < 0.7 && flashcardIndex + 1 < flashcardData.length) {
+                        flashcardIndex++;
+                    } else {
+                        const lowBox = sorted.filter(v => (flashcardLeitner[v.fr] || 0) < 2);
+                        if (lowBox.length > 0) {
+                            const pick = lowBox[Math.floor(Math.random() * lowBox.length)];
+                            flashcardIndex = flashcardData.indexOf(pick);
+                        } else {
+                            flashcardIndex = (flashcardIndex + 1) % flashcardData.length;
+                        }
+                    }
+                }
+                const fc = $('#flashcard');
+                if (fc) fc.classList.remove('flipped');
+                // Re-render
+                const region = getRegionData(currentRegionId);
+                tabContentContainer.innerHTML =
+                    `<div class="tab-content active">${renderFlashcardHTML()}</div>`;
+                bindTabContentEvents(region);
+                if (flashcardData.length > 0 && flashcardIndex < flashcardData.length) {
+                    markRegionComplete(currentRegionId);
+                }
+            }
+
+            function checkAllQuizAnswered(region) {
+                const allAnswered = region.quiz.every((q, qi) => quizAnswered[qi]);
+                if (allAnswered) {
+                    markRegionComplete(currentRegionId);
+                    setTimeout(() => showToast('🎉 Todas as atividades concluídas! Região marcada como estudada.'),
+                        500);
+                }
+            }
+
+            function renderAll() {
+                renderRegionGrid();
+                renderTabNav();
+                renderTabContent();
+                updateProgress();
+                updateTabUI();
+                // Scroll to content on mobile
+                if (window.innerWidth < 768) {
+                    contentPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+
+            // ============ EVENT LISTENERS ============
+            btnFocus.addEventListener('click', toggleFocusMode);
+            btnDark.addEventListener('click', toggleDarkMode);
+            btnPomodoro.addEventListener('click', startPomodoro);
+            btnSpeak.addEventListener('click', () => {
+                const region = getRegionData(currentRegionId);
+                const textToSpeak = region.info.fr || region.info.pt.replace(/<[^>]*>/g, ' ').substring(0,
+                    300);
+                speakText(textToSpeak);
+            });
+
+            // Bottom nav
+            bottomNav.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentTab = parseInt(btn.dataset.tab);
+                    renderTabContent();
+                    updateTabUI();
+                });
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && focusMode) {
+                    toggleFocusMode();
+                }
+                if (e.ctrlKey && e.key === 'f') {
+                    e.preventDefault();
+                    toggleFocusMode();
+                }
+            });
+
+            // Close focus mode by clicking overlay
+            focusOverlay.addEventListener('click', () => {
+                if (focusMode) toggleFocusMode();
+            });
+
+            // ============ INIT ============
+            function init() {
+                if (darkMode) {
+                    document.body.classList.add('dark');
+                    btnDark.classList.add('active');
+                    btnDark.textContent = '🌙';
+                }
+                updateProgress();
+                renderAll();
+            }
+
+            init();
+            console.log('🇫🇷 Unité 2 - Les Régions Françaises · Página interativa pronta!');
+            console.log('📋 Funcionalidades: Modo Foco | Modo Escuro | Pomodoro | Flashcards Leitner | Quizzes | Leitura em voz | Olhar Diplomático');
+            console.log('💡 Dica: Use Ctrl+F para ativar/desativar o Modo Foco. Pressione Esc para sair.');
+        })();
+    </script>
+</body>
+</html>
